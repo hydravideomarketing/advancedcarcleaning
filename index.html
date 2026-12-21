@@ -199,6 +199,7 @@ nav a[aria-current="page"] { border-bottom-color: var(--accent); color: var(--ac
 .rev blockquote { margin: 0; color: var(--fg); }
 .rev.empty blockquote { color: var(--muted); border-bottom: 2px dashed var(--line); padding-bottom: 60px; }
 .rev .who { display: flex; justify-content: space-between; gap: 12px; align-items: center; font-size: 0.82rem; font-weight: 600; }
+.rev .g { font-size: 0.7rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
 .rev .who i { display: block; width: 130px; height: 0; border-bottom: 2px dashed var(--line); }
 
 /* contact */
@@ -285,7 +286,7 @@ textarea { min-height: 130px; resize: vertical; }
 
   <div class="zone tight z-char">
     <div class="in facts">
-      <div class="fact"><span class="k">Google rating</span><span class="v"><span class="stars">★★★★★</span> 4.8</span><span>21 Google reviews</span></div>
+      <div class="fact"><span class="k">Google rating</span><span class="v"><span class="stars">★★★★★</span> 4.8</span><span>22 Google reviews</span></div>
       <div class="fact"><span class="k">Open</span><span class="v">Mon – Fri</span><span>8 AM – 5 PM</span></div>
       <div class="fact"><span class="k">Find us</span><span class="v">Somers, CT</span><span>34c Egypt Rd, 06071</span></div>
       <div class="fact"><span class="k">Call</span><span class="v">(860) 763-3494</span><span>Quotes by phone</span></div>
@@ -333,7 +334,7 @@ textarea { min-height: 130px; resize: vertical; }
         <p class="lead">At Advanced Car Cleaning, detailing isn't a checklist. It's a craft, and Adam treats it that way.</p>
         <p>Every vehicle that rolls into our Somers, Connecticut shop gets the same unhurried, exacting attention, whether it's a daily driver, a work truck or a restored classic.</p>
         <p>Adam's eye for detail shows up in the places most people never look. Inside, that means the seams, vents, stitching and switchgear, brought back to a cabin that feels as good as it looks. Outside, it's every curve of the paint, the wheel faces, the glass and the trim, finished until light runs across the car without a flaw to catch it.</p>
-        <p>Nothing leaves the shop until it has been checked the way its owner would check it: up close, in the light, with the doors open. Come see the difference an obsessive eye makes. Rated 4.8 stars across 21 Google reviews.</p>
+        <p>Nothing leaves the shop until it has been checked the way its owner would check it: up close, in the light, with the doors open. Come see the difference an obsessive eye makes. Rated 4.8 stars across 22 Google reviews.</p>
         <div class="values">
           <div class="value"><b>Attention</b><span>Door jambs, vents, seams and wheel wells get the same care as the hood.</span></div>
           <div class="value"><b>Honesty</b><span>You hear what the vehicle needs before any work starts.</span></div>
@@ -419,17 +420,17 @@ textarea { min-height: 130px; resize: vertical; }
   <div class="zone z-cream">
     <div class="in page-head">
       <p class="eyebrow">Testimonials</p>
-      <div class="rating-hero"><span class="big">4.8</span><div><div class="stars display" style="font-size:2rem">★★★★★</div><p style="margin:0">Average from 21 Google reviews</p></div></div>
+      <div class="rating-hero"><span class="big">4.8</span><div><div class="stars display" style="font-size:2rem">★★★★★</div><p style="margin:0">Average from 22 Google reviews</p></div></div>
     </div>
   </div>
   <div class="zone z-char">
     <div class="in">
-      <p class="lead" style="margin-bottom:32px">Real words from real customers. Copy a review from Google, paste it into a card, and add the customer's name.</p>
+      <p class="lead" style="margin-bottom:32px">Real words from real customers, taken from our Google reviews.</p>
       <div class="rev-grid" id="revGrid"></div>
     </div>
   </div>
   <div class="zone tight z-cream">
-    <div class="in btn-row"><a class="btn" href="https://www.google.com/search?q=Advanced+Car+Cleaning+Somers+CT" target="_blank" rel="noopener">Read all reviews on Google</a></div>
+    <div class="in btn-row"><a class="btn" href="https://www.google.com/maps/place/Advanced+Car+Cleaning/@41.9632392,-72.4602691,17z/data=!4m8!3m7!1s0x89e6f1b97007ff8b:0xd8c29a14589a17fb!8m2!3d41.9632392!4d-72.4602691!9m1!1b1!16s%2Fg%2F1tf9p8x5" target="_blank" rel="noopener">Read all reviews on Google</a></div>
   </div>
 </section>
 
@@ -504,7 +505,40 @@ textarea { min-height: 130px; resize: vertical; }
 var GALLERY = [];
 var VIDEOS = [];
 var SHORTS = [];
-var REVIEWS = [];
+var REVIEWS = [
+  {
+    "name": "Tony A.",
+    "text": "Great service and pricing. My dog made a mess on the driver’s side door. I called Adam and he adjusted his appointments to fit me in and get it cleaned up in less than a day. Strongly recommend."
+  },
+  {
+    "name": "Scott W.",
+    "text": "Adam does unbelievable work and is trusted with some of the most expensive vehicles in the area."
+  },
+  {
+    "name": "Robert M.",
+    "text": "Did a great job on the wife’s Jeep Grand Cherokee. Great cleaning and wax job and it looks new again. Even got rid of dust on engine. Very happy with the job. And he has a good attitude."
+  },
+  {
+    "name": "Tyler P.",
+    "text": "Adam’s work is outstanding as always."
+  },
+  {
+    "name": "Tammy M.",
+    "text": "Adam did a spectacular job on my sons’ car, he made it look like new! He went above and beyond and even tightened up a loose part! I would not hesitate to use his services. Great job, great attitude, reasonably priced and professional."
+  },
+  {
+    "name": "Daniel S.",
+    "text": "I brought my BMW in for a full detail and headlight restoration and am beyond pleased with the results! Adam and Julian are real pros and a pleasure to deal with. I would recommend Advanced Car Cleaning to anyone."
+  },
+  {
+    "name": "Candace A.",
+    "text": "Adam always does a super job on our cars! He is meticulous and that is how we like our cars to be… inside and out! You will be very happy."
+  },
+  {
+    "name": "Christine H.",
+    "text": "Adam!! I’m so amazed at how beautiful our Pilot looks! Our 2005 (parent mobile with years of wear/tear) looks like it did the day we bought it! You guys did a fantastic job. Thank you."
+  }
+];
 
 var PAGES = ["home", "about", "services", "gallery", "video-gallery", "testimonials", "contact"];
 var CAM = '<svg class="ic" viewBox="0 0 48 48"><rect x="6" y="10" width="36" height="28" rx="3"/><circle cx="24" cy="24" r="7"/></svg>';
@@ -543,9 +577,9 @@ function videoSlot(v, cls, label) {
 /* reviews */
 (function () {
   var h = "";
-  for (var i = 0; i < 6; i++) {
+  for (var i = 0; i < Math.max(6, REVIEWS.length); i++) {
     var r = REVIEWS[i];
-    if (r) h += '<article class="rev"><span class="q" aria-hidden="true">&ldquo;</span><blockquote>' + esc(r.text) + '</blockquote><div class="who"><span>' + esc(r.name) + '</span><span class="stars">★★★★★</span></div></article>';
+    if (r) h += '<article class="rev"><span class="q" aria-hidden="true">&ldquo;</span><blockquote>' + esc(r.text) + '</blockquote><div class="who"><span>' + esc(r.name) + '</span><span class="g">Google review</span></div></article>';
     else h += '<article class="rev empty"><span class="q" aria-hidden="true">&ldquo;</span><blockquote>Customer review goes here.</blockquote><div class="who"><i></i><span class="stars">★★★★★</span></div></article>';
   }
   document.getElementById("revGrid").innerHTML = h;
