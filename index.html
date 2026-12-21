@@ -56,7 +56,7 @@ h1, h2, h3, .display { font-family: var(--display); font-style: italic; font-wei
 h1 { font-size: clamp(3rem, 9vw, 6.6rem); }
 h2 { font-size: clamp(2.2rem, 5.5vw, 3.8rem); }
 h3 { font-size: 1.7rem; }
-.eyebrow { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.32em; text-transform: uppercase; color: var(--accent); margin: 0 0 14px; }
+.eyebrow { font-family: var(--display); font-style: italic; font-size: clamp(1.25rem, 2.6vw, 1.7rem); font-weight: 800; line-height: 1.1; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin: 0 0 14px; }
 .lead { font-size: 1.1rem; color: var(--muted); max-width: 58ch; }
 p { margin: 0 0 1em; max-width: 68ch; }
 
@@ -98,6 +98,9 @@ nav a[aria-current="page"] { border-bottom-color: var(--accent); color: var(--ac
 .hero h1 b, .hero h1 span { font-weight: inherit; background-size: 260% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; animation: liquid 7s linear infinite; }
 .hero h1 b { background-image: linear-gradient(100deg, #1e1411 0%, #1e1411 42%, #7a665e 49%, #b8a79d 50%, #7a665e 51%, #1e1411 58%, #1e1411 100%); }
 .hero h1 span { background-image: linear-gradient(100deg, #2936db 0%, #2936db 40%, #6f7cff 47%, #cfd4ff 50%, #6f7cff 53%, #2936db 60%, #2936db 100%); animation-duration: 5.5s; animation-delay: -1.5s; }
+/* room for the italic overhang so the last letter of each line is never clipped */
+.hero h1 b, .hero h1 span { padding-right: 0.18em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.hero h1 b { margin-right: -0.18em; }
 @keyframes liquid { from { background-position: 100% 0; } to { background-position: -160% 0; } }
 @media (prefers-reduced-motion: reduce) { .hero h1 b, .hero h1 span { animation: none; background-position: 0 0; } }
 .hero .lead { margin: 14px 0 28px; }
