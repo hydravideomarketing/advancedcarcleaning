@@ -82,7 +82,8 @@ nav a[aria-current="page"] { border-bottom-color: var(--accent); color: var(--ac
 .btn { display: inline-flex; align-items: center; gap: 10px; background: var(--blue); color: var(--cream); text-decoration: none; border: 0; cursor: pointer; font-family: var(--display); font-style: italic; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; font-size: 1.2rem; padding: 14px 34px 14px 26px; clip-path: polygon(0 0, 100% 0, calc(100% - 14px) 100%, 0 100%); transition: transform 0.15s ease; }
 .z-char .btn:not(.ghost):not(.cream) { background: var(--cream); color: var(--char); }
 .btn:hover { transform: translateX(3px); }
-.btn.ghost { background: transparent; color: var(--fg); box-shadow: inset 0 0 0 2px var(--fg); }
+.btn.ghost { position: relative; isolation: isolate; background: var(--fg); color: var(--fg); box-shadow: none; }
+.btn.ghost::before { content: ""; position: absolute; inset: 2px; z-index: -1; background: var(--bg); clip-path: polygon(0 0, 100% 0, calc(100% - 14px) 100%, 0 100%); }
 .btn-row { display: flex; flex-wrap: wrap; gap: 14px; }
 
 /* page heads */
@@ -272,7 +273,7 @@ textarea { min-height: 130px; resize: vertical; }
       </div>
       <div class="hero-video" id="heroVideo">
         <video id="heroClip" autoplay muted loop playsinline preload="metadata" poster="img/hero-poster-full.jpg" aria-label="Highlights of cars detailed by Advanced Car Cleaning">
-          <source src="video/hero-full-slow.mp4" type="video/mp4">
+          <source src="video/hero-full-loop.mp4" type="video/mp4">
         </video>
         <button class="pp" id="heroPP" type="button" aria-label="Pause hero video">Pause</button>
       </div>
@@ -326,9 +327,10 @@ textarea { min-height: 130px; resize: vertical; }
   <div class="zone z-char">
     <div class="in about-grid">
       <div>
-        <p class="lead">Advanced Car Cleaning is an auto detailing service in Somers, Connecticut, rated 4.8 stars across 21 Google reviews.</p>
-        <p>We clean, correct and protect vehicles of every kind: the family SUV, the work truck, the weekend classic. Each job starts with a look at the vehicle's condition and a straight conversation about what it needs and what it will cost.</p>
-        <p>Replace this paragraph with the owner's story: how the shop started, what you are proudest of, and why customers keep coming back.</p>
+        <p class="lead">At Advanced Car Cleaning, detailing isn't a checklist. It's a craft, and Adam treats it that way.</p>
+        <p>Every vehicle that rolls into our Somers, Connecticut shop gets the same unhurried, exacting attention, whether it's a daily driver, a work truck or a restored classic.</p>
+        <p>Adam's eye for detail shows up in the places most people never look. Inside, that means the seams, vents, stitching and switchgear, brought back to a cabin that feels as good as it looks. Outside, it's every curve of the paint, the wheel faces, the glass and the trim, finished until light runs across the car without a flaw to catch it.</p>
+        <p>Nothing leaves the shop until it has been checked the way its owner would check it: up close, in the light, with the doors open. Come see the difference an obsessive eye makes. Rated 4.8 stars across 21 Google reviews.</p>
         <div class="values">
           <div class="value"><b>Attention</b><span>Door jambs, vents, seams and wheel wells get the same care as the hood.</span></div>
           <div class="value"><b>Honesty</b><span>You hear what the vehicle needs before any work starts.</span></div>
@@ -355,42 +357,6 @@ textarea { min-height: 130px; resize: vertical; }
   </div>
 
   <div class="zone z-char">
-    <div class="in svc-group">
-      <h2>Interior</h2>
-      <div class="svc"><h3>Full interior detail</h3><p>Vacuum, wipe-down of every panel, vents and seams, glass cleaning and finishing so the cabin looks and smells fresh.</p></div>
-      <div class="svc"><h3>Seat &amp; carpet cleaning</h3><p>Deep cleaning for cloth seats, carpets and floor mats, with stain treatment where needed.</p></div>
-      <div class="svc"><h3>Leather care</h3><p>Gentle cleaning and conditioning to keep leather soft and protected from cracking.</p></div>
-      <div class="svc"><h3>Pet hair &amp; odor removal</h3><p>Thorough pet hair removal and odor treatment for cars that have been through a lot.</p></div>
-    </div>
-  </div>
-
-  <div class="zone z-cream">
-    <div class="in svc-group">
-      <h2>Exterior</h2>
-      <div class="svc"><h3>Hand wash &amp; dry</h3><p>A careful wash and dry that lifts road grime without scratching the paint.</p></div>
-      <div class="svc"><h3>Clay bar decontamination</h3><p>Removes bonded contaminants so the paint feels smooth and is ready to polish or protect.</p></div>
-      <div class="svc"><h3>Machine polish</h3><p>Reduces swirls and light scratches to bring back depth, color and gloss.</p></div>
-      <div class="svc"><h3>Wheels, tires &amp; trim</h3><p>Brake dust removed, tires dressed and faded trim refreshed.</p></div>
-      <div class="svc"><h3>Headlight restoration</h3><p>Clears yellowed, hazy lenses for better looks and better night visibility.</p></div>
-    </div>
-  </div>
-
-  <div class="zone z-char">
-    <div class="in svc-group">
-      <h2>Protection</h2>
-      <div class="svc"><h3>Wax &amp; sealant</h3><p>A protective layer that adds shine and helps the car stay cleaner between washes.</p></div>
-      <div class="svc"><h3>Ceramic coating</h3><p>Longer-lasting protection with strong water beading and easier cleaning.</p></div>
-      <div class="svc"><h3>Engine bay cleaning</h3><p>Degreasing and dressing for an engine bay that matches the rest of the car.</p></div>
-    </div>
-  </div>
-
-  <div class="zone z-cream">
-    <div class="in">
-      <p class="note">Edit this list to match the services you offer. Each row is a plain heading and one line of text.</p>
-      <div style="margin-top:28px" class="btn-row"><a class="btn" href="#contact">Request a quote</a></div>
-    </div>
-  </div>
-  <div class="zone z-char">
     <div class="in">
       <div class="block-head"><div><p class="eyebrow">The full menu</p><h2>Everything we offer</h2></div></div>
       <div class="offer-grid">
@@ -404,6 +370,7 @@ textarea { min-height: 130px; resize: vertical; }
         <article class="offer"><h3>Advanced Detailing Techniques</h3><ul><li>Dry Ice Blasting</li><li>Advanced Steam Cleaning</li><li>Graphene Protection</li><li>Self-Healing Coatings</li><li>Infrared Ceramic Curing</li><li>Eco-Friendly Detailing</li></ul></article>
         <article class="offer"><h3>Specialty Detailing Packages</h3><ul><li>Express Detailing</li><li>Full Interior &amp; Exterior Detailing</li><li>New Car Protection</li><li>Pre-Sale Detailing</li><li>Lease Return Detailing</li><li>Showroom Detailing</li><li>Mobile Detailing</li><li>Monthly Maintenance Packages</li></ul></article>
       </div>
+      <div class="btn-row" style="margin-top:36px;justify-content:center"><a class="btn" href="#contact">Request a quote</a></div>
     </div>
   </div>
 </section>
