@@ -84,10 +84,9 @@ nav a[aria-current="page"] { border-bottom-color: var(--accent); color: var(--ac
 .btn:hover { transform: translateX(3px); }
 .btn.ghost { position: relative; isolation: isolate; background: var(--fg); color: #1e1411; box-shadow: none; }
 .btn.ghost::before { content: ""; position: absolute; inset: 2px; z-index: -1; background: #ffffff; clip-path: polygon(0 0, 100% 0, calc(100% - 14px) 100%, 0 100%); }
-/* on charcoal bands: cream button with a charcoal outline line inside the cream edge */
+/* on charcoal bands: a solid cream button, no outline lines */
 .z-char .btn.ghost { background: #fdfbd4; color: #1e1411; }
-.z-char .btn.ghost::before { background: #1e1411; }
-.z-char .btn.ghost::after { content: ""; position: absolute; inset: 4px; z-index: -1; background: #fdfbd4; clip-path: polygon(0 0, 100% 0, calc(100% - 14px) 100%, 0 100%); }
+.z-char .btn.ghost::before { content: none; }
 .btn-row { display: flex; flex-wrap: wrap; gap: 14px; }
 
 /* page heads */
