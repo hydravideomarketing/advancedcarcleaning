@@ -182,8 +182,23 @@ nav a[aria-current="page"] { border-bottom-color: var(--accent); color: var(--ac
 .masonry .slot { margin: 0 0 16px; break-inside: avoid; width: 100%; }
 @media (max-width: 860px) { .masonry { column-count: 2; } }
 @media (max-width: 480px) { .masonry { column-count: 1; } }
-.ba { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-.ba .tag { position: absolute; top: 12px; left: 12px; background: var(--fg); color: var(--bg); font-size: 0.66rem; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; padding: 4px 10px; z-index: 2; }
+.slot.filled { border: 0; }
+.ba-hint { margin: -10px 0 26px; }
+.ba { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 20px; }
+.ba figure { margin: 0; }
+.ba figure:first-child { grid-column: 1 / -1; }
+.ba figure:first-child .cmp { aspect-ratio: 16 / 9; }
+.ba figcaption { font-family: var(--display); font-style: italic; font-weight: 800; text-transform: uppercase; font-size: 1.35rem; line-height: 1.1; padding-top: 12px; }
+.cmp { --x: 50%; position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: var(--slot); cursor: ew-resize; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.cmp img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.cmp .b { clip-path: inset(0 calc(100% - var(--x)) 0 0); }
+.cmp .bar { position: absolute; top: 0; bottom: 0; left: var(--x); width: 4px; margin-left: -2px; background: #fdfbd4; pointer-events: none; }
+.cmp .bar::after { content: "\2039\00a0\203a"; position: absolute; top: 50%; left: 50%; width: 48px; height: 48px; margin: -24px 0 0 -24px; border-radius: 50%; background: #2936db; border: 3px solid #fdfbd4; color: #fdfbd4; font: 700 24px/38px Arial, sans-serif; text-align: center; }
+.cmp input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; pointer-events: none; }
+.cmp:focus-within { outline: 3px solid var(--accent); outline-offset: 3px; }
+.cmp .tag { position: absolute; bottom: 12px; background: #1e1411; color: #fdfbd4; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; padding: 5px 11px; pointer-events: none; }
+.cmp .tb { left: 12px; } .cmp .ta { right: 12px; background: #2936db; }
+@media (max-width: 700px) { .ba { grid-template-columns: minmax(0, 1fr); } .ba figure:first-child .cmp { aspect-ratio: 4 / 3; } }
 
 /* videos */
 .vid-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
@@ -390,10 +405,8 @@ textarea { min-height: 130px; resize: vertical; }
   <div class="zone z-cream">
     <div class="in">
       <div class="block-head"><div><p class="eyebrow">Proof</p><h2>Before &amp; after</h2></div></div>
-      <div class="ba">
-        <div class="slot r43"><span class="tag">Before</span><div><svg class="ic" viewBox="0 0 48 48"><rect x="6" y="10" width="36" height="28" rx="3"/><circle cx="24" cy="24" r="7"/></svg><b>Before photo</b><small>Drop it here</small></div></div>
-        <div class="slot r43"><span class="tag">After</span><div><svg class="ic" viewBox="0 0 48 48"><rect x="6" y="10" width="36" height="28" rx="3"/><circle cx="24" cy="24" r="7"/></svg><b>After photo</b><small>Drop it here</small></div></div>
-      </div>
+      <p class="lead ba-hint">Drag the handle across each photo to see the change.</p>
+      <div class="ba" id="baGrid"></div>
     </div>
   </div>
 </section>
@@ -498,11 +511,56 @@ textarea { min-height: 130px; resize: vertical; }
 <script>
 /* ------------------------------------------------------------------
    EDIT HERE
-   GALLERY: add photos as {src: "img/your-photo.jpg", alt: "Description"}; they fill the slots in order.
+   GALLERY: add photos as {src: "img/gallery/your-photo.jpg", alt: "Description", shape: "r43"}. Shapes: r43 wide, r169 extra wide, r34 tall. The first four also show on the home page.
+   BEFORE_AFTER: add sliders as {title: "Car: work done", before: "img/...", after: "img/..."}. Use two photos of the same size and angle; the first slider is the large one.
    VIDEOS / SHORTS: add {title: "Name", url: "https://www.youtube.com/watch?v=..."}; they fill the slots in order.
    REVIEWS: add {name: "Customer", text: "Review text"}; they replace the blank cards in order.
 ------------------------------------------------------------------- */
-var GALLERY = [];
+var GALLERY = [
+  {"src": "img/gallery/lil-red-express-front.jpg", "alt": "Red Dodge Li'l Red Express pickup", "shape": "r43"},
+  {"src": "img/gallery/1969-mustang-mach-1.jpg", "alt": "Red 1969 Mustang Mach 1", "shape": "r34"},
+  {"src": "img/gallery/1955-buick-special-front.jpg", "alt": "Red and white 1955 Buick Special", "shape": "r43"},
+  {"src": "img/gallery/1967-chevelle-ss.jpg", "alt": "1967 Chevelle SS", "shape": "r34"},
+  {"src": "img/gallery/ferrari-california.jpg", "alt": "Gray Ferrari California outside the shop", "shape": "r169"},
+  {"src": "img/gallery/pontiac-gto-interior.jpg", "alt": "Cream interior of a Pontiac GTO convertible", "shape": "r43"},
+  {"src": "img/gallery/ford-gt40-rear.jpg", "alt": "Black Ford GT40 from the rear", "shape": "r34"},
+  {"src": "img/gallery/cunningham-town-car-front.jpg", "alt": "Black 1930s Cunningham town car", "shape": "r43"},
+  {"src": "img/gallery/1968-plymouth-road-runner.jpg", "alt": "Green 1968 Plymouth Road Runner", "shape": "r43"},
+  {"src": "img/gallery/1966-cadillac-convertible.jpg", "alt": "Light blue 1966 Cadillac convertible", "shape": "r169"},
+  {"src": "img/gallery/pontiac-gto-top-up.jpg", "alt": "Turquoise Pontiac GTO convertible with the top up", "shape": "r43"},
+  {"src": "img/gallery/ford-model-a.jpg", "alt": "Dark green Ford Model A", "shape": "r34"},
+  {"src": "img/gallery/1955-chevy-bel-air.jpg", "alt": "Light blue and white 1955 Chevy Bel Air", "shape": "r43"},
+  {"src": "img/gallery/porsche-718-cayman-front.jpg", "alt": "Red Porsche 718 Cayman", "shape": "r43"},
+  {"src": "img/gallery/road-runner-engine.jpg", "alt": "Detailed engine bay of a Plymouth Road Runner", "shape": "r43"},
+  {"src": "img/gallery/1957-chevy-bel-air-front.jpg", "alt": "Front of a 1957 Chevy Bel Air", "shape": "r34"},
+  {"src": "img/gallery/corvette-stingray.jpg", "alt": "Red Corvette Stingray", "shape": "r169"},
+  {"src": "img/gallery/ford-galaxie-500-side.jpg", "alt": "White Ford Galaxie 500 from the side", "shape": "r43"},
+  {"src": "img/gallery/dodge-challenger-rt.jpg", "alt": "Yellow Dodge Challenger R/T", "shape": "r34"},
+  {"src": "img/gallery/mercedes-280sl-dash.jpg", "alt": "Wood steering wheel and dash of a Mercedes 280SL", "shape": "r43"},
+  {"src": "img/gallery/mercedes-280sl-front.jpg", "alt": "Silver Mercedes 280SL", "shape": "r43"},
+  {"src": "img/gallery/bmw-hood-sky-reflection.jpg", "alt": "Clouds reflected in the hood of a blue BMW", "shape": "r43"},
+  {"src": "img/gallery/jeepster-commando.jpg", "alt": "Yellow Jeepster Commando", "shape": "r43"},
+  {"src": "img/gallery/chevelle-ss-red.jpg", "alt": "Red Chevelle SS", "shape": "r34"},
+  {"src": "img/gallery/harley-davidson-freewheeler.jpg", "alt": "Black Harley-Davidson Freewheeler", "shape": "r43"},
+  {"src": "img/gallery/lotus-elise-front.jpg", "alt": "Dark purple Lotus Elise", "shape": "r43"},
+  {"src": "img/gallery/mercedes-220s-front.jpg", "alt": "Green Mercedes 220S", "shape": "r43"},
+  {"src": "img/gallery/chevy-square-body-pickup.jpg", "alt": "Light blue square-body Chevy pickup", "shape": "r43"},
+  {"src": "img/gallery/mach-1-wheel.jpg", "alt": "Clean wheel and orange brake caliper on a Mustang Mach 1", "shape": "r43"},
+  {"src": "img/gallery/mustang-mach-1-front.jpg", "alt": "White Mustang Mach 1", "shape": "r43"}
+];
+var BEFORE_AFTER = [
+  {"title": "Dodge Li'l Red Express: engine bay", "before": "img/before-after/lil-red-express-engine-bay-before.jpg", "after": "img/before-after/lil-red-express-engine-bay-after.jpg"},
+  {"title": "Mercedes S550: trunk swirl removal", "before": "img/before-after/s550-trunk-swirl-removal-before.jpg", "after": "img/before-after/s550-trunk-swirl-removal-after.jpg"},
+  {"title": "Mercedes S550: trunk corner", "before": "img/before-after/s550-trunk-corner-swirls-before.jpg", "after": "img/before-after/s550-trunk-corner-swirls-after.jpg"},
+  {"title": "Mercedes S550: hood", "before": "img/before-after/s550-hood-before.jpg", "after": "img/before-after/s550-hood-after.jpg"},
+  {"title": "Mercedes 220S: faded paint, rear", "before": "img/before-after/mercedes-220s-rear-before.jpg", "after": "img/before-after/mercedes-220s-rear-after.jpg"},
+  {"title": "Mercedes 220S: faded paint, front", "before": "img/before-after/mercedes-220s-front-before.jpg", "after": "img/before-after/mercedes-220s-front-after.jpg"},
+  {"title": "Cunningham town car: front interior", "before": "img/before-after/cunningham-front-interior-before.jpg", "after": "img/before-after/cunningham-front-interior-after.jpg"},
+  {"title": "Honda S2000: console", "before": "img/before-after/s2000-console-deep-clean-before.jpg", "after": "img/before-after/s2000-console-deep-clean-after.jpg"},
+  {"title": "Honda S2000: shifter", "before": "img/before-after/s2000-shifter-deep-clean-before.jpg", "after": "img/before-after/s2000-shifter-deep-clean-after.jpg"},
+  {"title": "Mercedes SL600: paint gloss", "before": "img/before-after/sl600-paint-gloss-before.jpg", "after": "img/before-after/sl600-paint-gloss-after.jpg"},
+  {"title": "Ford Ranger: door", "before": "img/before-after/ford-ranger-door-before.jpg", "after": "img/before-after/ford-ranger-door-after.jpg"}
+];
 var VIDEOS = [];
 var SHORTS = [];
 var REVIEWS = [
@@ -547,7 +605,7 @@ function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&
 
 function photoSlot(i, cls) {
   var p = GALLERY[i];
-  if (p && p.src) return '<div class="slot ' + cls + '"><img src="' + esc(p.src) + '" alt="' + esc(p.alt || "Detailed vehicle") + '" loading="lazy"></div>';
+  if (p && p.src) return '<div class="slot filled ' + cls + '"><img src="' + esc(p.src) + '" alt="' + esc(p.alt || "Detailed vehicle") + '" loading="lazy"></div>';
   return '<div class="slot ' + cls + '"><div>' + CAM + '<b>Photo</b><small>Your photo goes here</small></div></div>';
 }
 function videoSlot(v, cls, label) {
@@ -563,9 +621,25 @@ function videoSlot(v, cls, label) {
 })();
 /* gallery */
 (function () {
-  var cls = ["r43", "r34", "r11", "r34", "r43", "r11", "r43", "r34", "r11"];
-  var h = ""; for (var i = 0; i < cls.length; i++) h += photoSlot(i, cls[i]);
+  var h = ""; for (var i = 0; i < Math.max(9, GALLERY.length); i++) h += photoSlot(i, (GALLERY[i] && GALLERY[i].shape) || "r43");
   document.getElementById("galleryGrid").innerHTML = h;
+})();
+/* before and after sliders */
+(function () {
+  var g = document.getElementById("baGrid");
+  g.innerHTML = BEFORE_AFTER.map(function (p) {
+    var t = esc(p.title);
+    return '<figure><div class="cmp"><img src="' + esc(p.after) + '" alt="' + t + ', after" loading="lazy" draggable="false"><img class="b" src="' + esc(p.before) + '" alt="' + t + ', before" loading="lazy" draggable="false"><span class="tag tb">Before</span><span class="tag ta">After</span><span class="bar"></span><input type="range" min="0" max="100" value="50" aria-label="' + t + ': share of the before photo showing"></div><figcaption>' + t + '</figcaption></figure>';
+  }).join("");
+  g.querySelectorAll(".cmp").forEach(function (c) {
+    var r = c.querySelector("input"), on = false;
+    function set(v) { v = Math.max(0, Math.min(100, v)); c.style.setProperty("--x", v + "%"); r.value = v; }
+    function at(e) { var b = c.getBoundingClientRect(); set((e.clientX - b.left) / b.width * 100); }
+    c.addEventListener("pointerdown", function (e) { if (e.button) return; on = true; try { c.setPointerCapture(e.pointerId); } catch (x) {} at(e); });
+    c.addEventListener("pointermove", function (e) { if (on) at(e); });
+    ["pointerup", "pointercancel", "lostpointercapture"].forEach(function (n) { c.addEventListener(n, function () { on = false; }); });
+    r.addEventListener("input", function () { set(+r.value); });
+  });
 })();
 /* videos */
 (function () {
