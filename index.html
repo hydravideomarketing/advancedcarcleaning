@@ -203,6 +203,9 @@ nav a[aria-current="page"] { border-bottom-color: var(--accent); color: var(--ac
 /* videos */
 .vid-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
 .shorts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.short-tile { position: relative; aspect-ratio: 9 / 16; background: var(--char); border: 2px solid var(--fg); overflow: hidden; cursor: pointer; }
+.short-tile video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.short-cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 26px 12px 10px; background: linear-gradient(to top, rgba(30, 20, 17, 0.82), rgba(30, 20, 17, 0)); color: #fdfbd4; font: italic 800 0.95rem var(--display); letter-spacing: 0.06em; text-transform: uppercase; pointer-events: none; }
 @media (max-width: 800px) { .shorts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 /* testimonials */
@@ -415,15 +418,12 @@ textarea { min-height: 130px; resize: vertical; }
 <section data-page="video-gallery" hidden>
   <div class="zone z-cream">
     <div class="in page-head"><p class="eyebrow">Video gallery</p><h1>Watch the shine happen.</h1><p class="lead">Walkarounds, process clips and finished-car reveals.</p></div>
+    <div class="in" style="margin-top:clamp(28px,4vw,44px)"><div class="shorts" id="shortsGrid"></div></div>
   </div>
   <div class="zone z-char">
-    <div class="in"><div class="vid-grid" id="videoGrid"></div></div>
-  </div>
-  <div class="zone z-cream">
     <div class="in">
-      <div class="block-head"><div><p class="eyebrow">Short clips</p><h2>Reels &amp; shorts</h2></div></div>
-      <div class="shorts" id="shortsGrid"></div>
-      <p class="note" style="margin-top:36px">Videos open on YouTube in a new tab. To fill a slot, add its YouTube link to the VIDEOS or SHORTS list at the top of this page's script.</p>
+      <div class="vid-grid" id="videoGrid"></div>
+      <p class="note" style="margin-top:36px">Long videos open on YouTube in a new tab. To fill a slot, add its YouTube link to the VIDEOS list at the top of this page's script.</p>
     </div>
   </div>
 </section>
@@ -513,7 +513,7 @@ textarea { min-height: 130px; resize: vertical; }
    EDIT HERE
    GALLERY: add photos as {src: "img/gallery/your-photo.jpg", alt: "Description", shape: "r43"}. Shapes: r43 wide, r169 extra wide, r34 tall. The first four also show on the home page.
    BEFORE_AFTER: add sliders as {title: "Car: work done", before: "img/...", after: "img/..."}. Use two photos of the same size and angle; the first slider is the large one.
-   VIDEOS / SHORTS: add {title: "Name", url: "https://www.youtube.com/watch?v=..."}; they fill the slots in order.
+   VIDEOS: add {title: "Name", url: "https://www.youtube.com/watch?v=..."}; they fill the 16:9 slots in order. SHORTS: the 8 vertical clips in video/shine-NN.mp4 (titles here, order = file number).
    REVIEWS: add {name: "Customer", text: "Review text"}; they replace the blank cards in order.
 ------------------------------------------------------------------- */
 var GALLERY = [
@@ -562,7 +562,16 @@ var BEFORE_AFTER = [
   {"title": "Ford Ranger: door", "before": "img/before-after/ford-ranger-door-before.jpg", "after": "img/before-after/ford-ranger-door-after.jpg"}
 ];
 var VIDEOS = [];
-var SHORTS = [];
+var SHORTS = [
+  {title: "Candy red gloss"},
+  {title: "Classic powder blue"},
+  {title: "Cherry red and chrome"},
+  {title: "Emerald hood shine"},
+  {title: "Purple pearl"},
+  {title: "Black beauty, whitewalls"},
+  {title: "Silver gloss finish"},
+  {title: "Li'l Red Express"}
+];
 var REVIEWS = [
   {
     "name": "Tony A.",
@@ -645,8 +654,26 @@ function videoSlot(v, cls, label) {
 (function () {
   var h = ""; for (var i = 0; i < 6; i++) h += videoSlot(VIDEOS[i], "r169", "Video " + (i + 1));
   document.getElementById("videoGrid").innerHTML = h;
-  var s = ""; for (var j = 0; j < 4; j++) s += videoSlot(SHORTS[j], "r916", "Short");
+  var s = "";
+  for (var j = 0; j < SHORTS.length; j++) {
+    var n = (j + 1 < 10 ? "0" : "") + (j + 1);
+    s += '<div class="short-tile"><video muted loop playsinline preload="none" poster="img/shine-' + n + '.jpg" aria-label="' + esc(SHORTS[j].title) + '"><source src="video/shine-' + n + '.mp4" type="video/mp4"></video><span class="short-cap">' + esc(SHORTS[j].title) + '</span></div>';
+  }
   document.getElementById("shortsGrid").innerHTML = s;
+  var tiles = document.querySelectorAll("#shortsGrid video");
+  var calm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if ("IntersectionObserver" in window && !calm) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (e.isIntersecting) { var p = e.target.play(); if (p && p.catch) p.catch(function () {}); }
+        else e.target.pause();
+      });
+    }, { threshold: 0.45 });
+    tiles.forEach(function (v) { io.observe(v); });
+  }
+  tiles.forEach(function (v) {
+    v.parentNode.addEventListener("click", function () { if (v.paused) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause(); });
+  });
 })();
 /* reviews */
 (function () {
