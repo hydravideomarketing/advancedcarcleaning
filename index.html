@@ -619,7 +619,7 @@ function photoSlot(i, cls) {
 }
 function videoSlot(v, cls, label) {
   if (v && v.url) return '<a class="slot vid-link ' + cls + '" href="' + esc(v.url) + '" target="_blank" rel="noopener"><div>' + PLAY + '<b>' + esc(v.title || "Watch video") + '</b><small>Watch on YouTube</small></div></a>';
-  return '<div class="slot ' + cls + '"><div>' + PLAY + '<b>' + label + '</b><small>YouTube link goes here</small></div></div>';
+  return '<div class="slot ' + cls + '"><div>' + PLAY + '<b>' + label + '</b><small>Coming soon</small></div></div>';
 }
 
 /* home preview */
@@ -652,7 +652,7 @@ function videoSlot(v, cls, label) {
 })();
 /* videos */
 (function () {
-  var h = ""; for (var i = 0; i < 6; i++) h += videoSlot(VIDEOS[i], "r169", "Video " + (i + 1));
+  var h = ""; for (var i = 0; i < 8; i++) h += videoSlot(VIDEOS[i], "r169", "Video " + (i + 1));
   document.getElementById("videoGrid").innerHTML = h;
   var s = "";
   for (var j = 0; j < SHORTS.length; j++) {
