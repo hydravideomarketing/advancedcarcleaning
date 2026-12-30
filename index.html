@@ -1,10 +1,18 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>Advanced Car Cleaning</title>
-<meta name="claude:search" content="Website for Advanced Car Cleaning, an auto detailing business in Somers, Connecticut. Seven pages: home, about us, services with a full nine-category service menu, gallery, video gallery, testimonials and contact. Charcoal and cream bands with blue accents and slanted italic headings, plus blank slots for photos and YouTube videos. Also known as a car detailing or car wash business site.">
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<title>Auto Detailing in Somers, CT | Advanced Car Cleaning</title>
+<meta name="description" content="Advanced Car Cleaning in Somers, CT: interior and exterior auto detailing, paint correction and protection for daily drivers, trucks and classic cars. Call (860) 763-3494.">
+<link rel="canonical" href="https://advancedcarcleaning.com/">
+<meta name="theme-color" content="#1e1411">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Advanced Car Cleaning"><meta property="og:title" content="Advanced Car Cleaning | Where passion meets paint."><meta property="og:description" content="Advanced Car Cleaning in Somers, CT: interior and exterior auto detailing, paint correction and protection for daily drivers, trucks and classic cars. Call (860) 763-3494."><meta property="og:url" content="https://advancedcarcleaning.com/"><meta property="og:image" content="https://advancedcarcleaning.com/img/og-image.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Advanced Car Cleaning logo and tagline: Where passion meets paint.">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Advanced Car Cleaning | Where passion meets paint."><meta name="twitter:description" content="Advanced Car Cleaning in Somers, CT: interior and exterior auto detailing, paint correction and protection for daily drivers, trucks and classic cars. Call (860) 763-3494."><meta name="twitter:image" content="https://advancedcarcleaning.com/img/og-image.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"AutoDetailing","name":"Advanced Car Cleaning","url":"https://advancedcarcleaning.com/","image":"https://advancedcarcleaning.com/img/og-image.jpg","logo":"https://advancedcarcleaning.com/img/icon-512.png","telephone":"+1-860-763-3494","description":"Interior, exterior and paint protection auto detailing in Somers, Connecticut.","slogan":"Where passion meets paint.","address":{"@type":"PostalAddress","streetAddress":"34c Egypt Rd","addressLocality":"Somers","addressRegion":"CT","postalCode":"06071","addressCountry":"US"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"08:00","closes":"17:00"}]}</script>
+<meta name="claude:search" content="Website for Advanced Car Cleaning, an auto detailing business in Somers, Connecticut: home, about us, services, gallery, video gallery, testimonials and contact.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,800;1,700;1,800&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head><body>
 <style>
 /* Layout concept: a speed-line site built from full-width bands. Charcoal and cream alternate down every page,
    slanted italic caps echo the logo, and each photo or video lives in a framed, ready-to-fill slot.
@@ -294,8 +302,8 @@ textarea { min-height: 130px; resize: vertical; }
         </div>
       </div>
       <div class="hero-video" id="heroVideo">
-        <video id="heroClip" autoplay muted loop playsinline preload="metadata" poster="img/hero-poster-full.jpg" aria-label="Highlights of cars detailed by Advanced Car Cleaning">
-          <source src="video/hero-full-loop.mp4" type="video/mp4">
+        <video id="heroClip" muted loop playsinline preload="none" poster="img/hero-poster-full.jpg" aria-label="Highlights of cars detailed by Advanced Car Cleaning">
+          <source data-src="video/hero-full-loop.mp4" type="video/mp4">
         </video>
         <button class="pp" id="heroPP" type="button" aria-label="Pause hero video">Pause</button>
       </div>
@@ -710,10 +718,20 @@ document.getElementById("contactForm").addEventListener("submit", function (e) {
   if (!v || !b) return;
   var userPaused = false, reduced = false;
   try { reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
-  if (reduced) { v.removeAttribute("autoplay"); v.pause(); userPaused = true; }
+  if (reduced) { v.pause(); userPaused = true; }
+  /* the 12 MB clip loads only after the page has finished loading, so the first view stays light */
+  var loaded = false;
+  function loadClip() {
+    if (loaded) return; loaded = true;
+    var src = v.querySelector("source[data-src]");
+    if (src) { src.src = src.getAttribute("data-src"); v.load(); }
+    if (!userPaused) { var r = v.play(); if (r && r.catch) r.catch(function () {}); }
+  }
+  function afterLoad() { (window.requestIdleCallback || function (f) { setTimeout(f, 800); })(loadClip); }
+  if (document.readyState === "complete") afterLoad(); else window.addEventListener("load", afterLoad);
   function sync() { var p = v.paused; b.textContent = p ? "Play" : "Pause"; b.setAttribute("aria-label", p ? "Play hero video" : "Pause hero video"); }
-  function go() { var r = v.play(); if (r && r.catch) r.catch(function () {}); }
-  b.addEventListener("click", function () { if (v.paused) { userPaused = false; go(); } else { userPaused = true; v.pause(); } });
+  function go() { if (!loaded) return; var r = v.play(); if (r && r.catch) r.catch(function () {}); }
+  b.addEventListener("click", function () { if (v.paused) { userPaused = false; loadClip(); go(); } else { userPaused = true; v.pause(); } });
   v.addEventListener("play", sync); v.addEventListener("pause", sync);
   if ("IntersectionObserver" in window) {
     new IntersectionObserver(function (es) {
